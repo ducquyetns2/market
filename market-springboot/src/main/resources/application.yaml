@@ -1,0 +1,60 @@
+server:
+  port: ${server.PORT}
+  servlet:
+    context-path: /api/v1
+spring:
+  cache:
+    type: redis
+    redis:
+      time-to-live: ${redis.TIME-TO-LIVE}
+  redis:
+    host: redis.HOST
+    port: redis.PORT
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  profiles:
+    active:
+      - dev
+  application:
+    name: market
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+  datasource:
+    url: jdbc:${database.TYPE}://${database.URL};databaseName=${database.NAME};encrypt=true;trustServerCertificate=true;
+    username: ${database.USERNAME}
+    password: ${database.PASSWORD}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            clientId:
+            clientSecret:
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - email
+              - profile
+variables:
+  client:
+    host: ${client.HOST}
+  security:
+    jwt:
+      expiration-time: ${jwt.EXPIRATION}
+  file:
+    upload:
+      max-file-size: ${file.upload.MAX-FILE-SIZE}
+      storage:
+        location: ${file.upload.storage.LOCATION}
+  redis:
+    time-to-live: ${redis.TIME-TO-LIVE}

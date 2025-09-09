@@ -1,0 +1,21 @@
+database:
+  TYPE: sqlserver
+  URL: localhost:1433
+  NAME: market
+  USERNAME: sa
+  PASSWORD: AnhQuy29
+server:
+  PORT: 8000
+client:
+  HOST: http://localhost:8001
+jwt:
+  EXPIRATION: 1800000 # 30 minutes
+file:
+  upload:
+    MAX-FILE-SIZE: 5242880 # 5MB
+    storage:
+      LOCATION: src/main/resources/static/uploads/images
+redis:
+  HOST: localhost
+  PORT: 6379
+  TIME-TO-LIVE: 10800000 # 3 hours

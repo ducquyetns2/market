@@ -1,0 +1,27 @@
+services:
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql-server
+    ports:
+      - "1433:1433"
+    volumes:
+      - market-data:/var/opt/mssql/data
+    networks:
+      - market-network
+    user: root
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=AnhQuy29
+  redis:
+    image: redis:latest
+    container_name: redis-server
+    ports:
+      - "6379:6379"
+    networks:
+      - market-network
+    volumes:
+      - market-data:/data
+volumes:
+  market-data:
+networks:
+  market-network:
